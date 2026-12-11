@@ -1,0 +1,92 @@
+<template>
+  <lightning-card title={cardHeader} icon-name="standard:account">
+    <div class="slds-p-around_medium">
+      <div class="spinnerContainer" if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+      </div>
+
+      <div class="slds-grid slds-gutters">
+
+        <!-- LEFT: Agent Can Access -->
+        <div class="slds-col slds-size_1-of-2">
+          <div class="slds-text-heading_small slds-m-bottom_small">
+            {currentlyAccessibleLabel}
+          </div>
+
+          <template if:true={hasLeftTree}>
+            <lightning-input name="remove" type="search" value={removeSearchTerm} onchange={searchFilter}></lightning-input>
+            <c-access-tree
+              tree={leftTree}
+              data-mode="remove"
+              mode="remove"
+              selected-ids={selectedRemoveIdsArray}
+              oncheckchange={handleCheckChange}
+              onprimarychange={handlePrimaryChange}
+            ></c-access-tree>
+          </template>
+
+          <template if:false={hasLeftTree}>
+            <div class="slds-text-body_small slds-text-color_weak">
+              No accounts found.
+            </div>
+          </template>
+        </div>
+
+        <!-- RIGHT: Admin Can Add -->
+        <div class="slds-col slds-size_1-of-2">
+          <div class="slds-text-heading_small slds-m-bottom_small">
+            {availableToAddLabel}
+          </div>
+
+          <template if:true={hasRightTree}>
+            <lightning-input name="add" type="search" value={addSearchTerm} onchange={searchFilter}></lightning-input>
+            <c-access-tree
+              tree={rightTree}
+              data-mode="add"
+              mode="add"
+              selected-ids={selectedAddIdsArray}
+              oncheckchange={handleCheckChange}
+              onprimarychange={handlePrimaryChange}
+            ></c-access-tree>
+          </template>
+
+          <template if:false={hasRightTree}>
+            <div class="slds-text-body_small slds-text-color_weak">
+              No available accounts to add.
+            </div>
+          </template>
+        </div>
+
+      </div>
+
+      <!-- Move buttons -->
+      <div class="slds-m-top_large slds-grid slds-grid_align-center slds-gutters">
+        <lightning-button
+          label={removeButtonLabel}
+          variant="neutral"
+          onclick={handleMoveRemove}
+          disabled={removeMoveDisabled}
+          class="slds-m-right_small"
+        ></lightning-button>
+
+        <lightning-button
+          label={addButtonLabel}
+          variant="brand"
+          onclick={handleMoveAdd}
+          disabled={addMoveDisabled}
+        ></lightning-button>
+      </div>
+
+      <!-- Save -->
+      <div class="slds-m-top_large slds-grid slds-grid_align-end">
+        <lightning-button
+          label={saveButtonLabel}
+          variant="brand"
+          onclick={handleSave}
+          disabled={saveDisabled}
+        ></lightning-button>
+      </div>
+
+    </div>
+  </lightning-card>
+</template>

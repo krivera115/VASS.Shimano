@@ -1,0 +1,130 @@
+<template>
+    <lightning-card title="Package Intake" icon-name="standard:shipment">
+        <div class="slds-p-horizontal_medium">
+            <!-- Screen readers hear each result (accessibility). -->
+            <div class="slds-assistive-text" aria-live="polite" data-id="announcer">{announcement}</div>
+
+            <!-- Scan field -->
+            <template lwc:if={isScanMode}>
+                <div class="slds-form-element">
+                    <span class="slds-form-element__label">Scan or type a tracking number, then Enter</span>
+                    <div class="slds-form-element__control">
+                        <input
+                            data-id="scan"
+                            data-focus
+                            class="slds-input scan-input"
+                            type="text"
+                            autocomplete="off"
+                            aria-label="Tracking number"
+                            aria-busy={busy}
+                            onkeydown={handleScanKeyDown}
+                        />
+                    </div>
+                </div>
+                <template lwc:if={busy}>
+                    <p class="slds-m-top_x-small slds-text-color_weak" data-id="working">{workingText}</p>
+                </template>
+            </template>
+
+            <!-- Prompt: Case # or RA # -->
+            <template lwc:if={isReferenceMode}>
+                <div class="slds-box slds-theme_shade prompt" data-id="reference-prompt">
+                    <p class="slds-m-bottom_x-small" data-id="prompt-message">{pending.message}</p>
+                    <p class="slds-m-bottom_small">Tracking number: <strong>{pending.trackingNumber}</strong></p>
+                    <div class="slds-form-element">
+                        <span class="slds-form-element__label">Case # or RA # written on the box</span>
+                        <div class="slds-form-element__control">
+                            <input
+                                data-id="reference"
+                                data-focus
+                                class="slds-input"
+                                type="text"
+                                autocomplete="off"
+                                aria-label="Case number or RA number"
+                                value={reference}
+                                oninput={handleReferenceInput}
+                                onkeydown={handleReferenceKeyDown}
+                            />
+                        </div>
+                    </div>
+                    <div class="slds-m-top_small">
+                        <lightning-button data-id="find" variant="brand" label="Find Case" disabled={findDisabled} onclick={submitReference}></lightning-button>
+                        <lightning-button data-id="not-on-box" class="slds-m-left_x-small" label="Not on box" disabled={busy} onclick={handleNotOnBox}></lightning-button>
+                        <lightning-button data-id="cancel" class="slds-m-left_x-small" variant="base" label="Cancel" disabled={busy} onclick={handleCancel}></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Prompt: department -->
+            <template lwc:if={isDepartmentMode}>
+                <div class="slds-box slds-theme_shade prompt" data-id="department-prompt">
+                    <template lwc:if={isClosedCasePrompt}>
+                        <p class="slds-m-bottom_x-small" data-id="closed-case">Case {pending.closedCaseNumber} is closed. Choose a department for this box.</p>
+                    </template>
+                    <template lwc:else>
+                        <p class="slds-m-bottom_x-small">No open Case matched. Choose a department for this box.</p>
+                    </template>
+                    <p class="slds-m-bottom_small">Tracking number: <strong>{pending.trackingNumber}</strong></p>
+                    <template lwc:if={departmentsError}>
+                        <p class="slds-text-color_error" data-id="departments-error">{departmentsError}</p>
+                    </template>
+                    <lightning-combobox
+                        data-id="department"
+                        data-focus
+                        label="Department"
+                        placeholder="Choose a department"
+                        options={departmentOptions}
+                        value={department}
+                        onchange={handleDepartmentChange}
+                    ></lightning-combobox>
+                    <lightning-textarea
+                        data-id="note"
+                        class="slds-m-top_x-small"
+                        label="Note (optional)"
+                        value={note}
+                        onchange={handleNoteChange}
+                    ></lightning-textarea>
+                    <div class="slds-m-top_small">
+                        <lightning-button data-id="send" variant="brand" label="Send to department" disabled={sendDisabled} onclick={submitDepartment}></lightning-button>
+                        <lightning-button data-id="cancel" class="slds-m-left_x-small" variant="base" label="Cancel" disabled={busy} onclick={handleCancel}></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Session list (client only; clears on reload) -->
+            <div class="slds-m-top_medium">
+                <template lwc:if={hasRows}>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered" aria-label="Boxes scanned this session">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col">Time</th>
+                                <th scope="col">Tracking number</th>
+                                <th scope="col">Result</th>
+                                <th scope="col">Case</th>
+                                <th scope="col">Message</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={rows} for:item="row">
+                                <tr key={row.key} data-id="row" data-outcome={row.outcome}>
+                                    <td>{row.time}</td>
+                                    <td class="slds-cell-wrap">{row.trackingNumber}</td>
+                                    <td><span class={row.badgeClass} data-id="badge">{row.label}</span></td>
+                                    <td>
+                                        <template lwc:if={row.caseUrl}>
+                                            <a href={row.caseUrl} target="_blank" data-id="case-link">{row.caseNumber}</a>
+                                        </template>
+                                    </td>
+                                    <td class="slds-cell-wrap" data-id="message">{row.message}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-color_weak">Boxes you scan appear here. The list clears when the page reloads.</p>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

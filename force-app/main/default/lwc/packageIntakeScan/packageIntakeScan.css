@@ -1,0 +1,14 @@
+.scan-input {
+    font-size: 1.25rem;
+    height: 3rem;
+}
+
+/* "Sent to department": dark blue, so it can't be mistaken for the grey "Already received". */
+.badge-sent {
+    background-color: #0b5cab;
+    color: #ffffff;
+}
+
+.prompt {
+    max-width: 40rem;
+}

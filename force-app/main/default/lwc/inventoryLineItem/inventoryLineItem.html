@@ -1,0 +1,88 @@
+<template>
+    <!--  slds-form-element_horizontal -->
+    
+    <div class="slds-form">
+        <div class="slds-text-heading_small">{lineItem.Name}</div>
+        <!-- &nbsp; -->
+        <div class="slds-text-body_small">{lineItem.Description_1__c}</div>
+        <div class="slds-grid">
+            <div class="slds-col qtylbl">Qty</div>
+            <div class="slds-col">
+                <div class="slds-form-element slds-form-element_horizontal">
+                    <lightning-input
+                    onchange={handleQtyChange}
+                    onfocus={handleQtyFocus}
+                    type="number"
+                    value={lineItem.Quantity__c}
+                    min=0
+                    variant = "label-hidden"
+                    label=" "
+                    class="quantity"
+                    data-id={lineItem.id}
+                    data-element="qtyBox"
+                ></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col">
+                <template if:false={confirmDelete}>
+                    <lightning-button-icon
+                    onclick={confirmDeleteInventory}
+                    icon-name="utility:delete"
+                    variant="bare"
+                    size="large"
+                    class="delete-button"
+                    ></lightning-button-icon>
+                </template>
+                <template if:true={isModified}>
+                    <lightning-button-icon
+                        onclick={saveInventoryItem}
+                        icon-name="utility:check"
+                        variant="bare"
+                        size="large"
+                        class="save-button"
+                    ></lightning-button-icon>
+                </template>
+                <template if:true={qtyBoxFocused}>
+                    <lightning-button-icon
+                        onclick={undoQtyChange}
+                        icon-name="utility:undo"
+                        variant="bare"
+                        size="large"
+                        class="save-button"
+                    ></lightning-button-icon>
+                </template>
+            </div>
+        </div>
+        <template if:true={bothIsModAndQtyBoxFocused} >
+            Tap Undo to reset to {lastQty}. {modMessage}
+        </template>
+        <template if:true={justQtyBoxF} >
+            Tap Undo to focus on the UPC.
+        </template>
+        
+        
+
+        <template if:true={confirmDelete}>
+            <div class="slds-text-color_destructive">
+                Delete {lineItem.Name}? 
+            </div>
+            <div>
+                <lightning-button
+                variant="brand"
+                label="Cancel" 
+                title="Cancel" 
+                onclick={cancelDeleteInventoryItem} 
+                class="slds-m-left_x-small">
+            </lightning-button>
+
+            <lightning-button
+                variant="destructive"
+                label="Delete"
+                title="Delete"
+                onclick={deleteInventoryItem}
+                class="slds-m-left_x-small">
+            </lightning-button>
+            </div>
+        </template>
+    </div>
+</template>

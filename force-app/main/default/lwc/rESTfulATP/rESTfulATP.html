@@ -1,0 +1,11 @@
+<template>
+    <lightning-button
+        label="Get Availability"
+        title="Get Availability"
+        onclick={makeTheRequest}
+        class="slds-m-left_x-small">
+    </lightning-button>
+    <template if:true={result}>
+        <p class="slds-text-body_regular">Availability: {result}</p>
+    </template>
+</template>

@@ -1,0 +1,16 @@
+<template>
+    <header class="slds-text-heading_small">
+        Hello AS400
+    </header>
+    <lightning-input label="U" onchange={handleUChange}  class="slds-m-bottom_x-small">
+    </lightning-input>
+    <lightning-button
+        label="Get Data"
+        title="Get Data"
+        onclick={makeTheRequest}
+        class="slds-m-left_x-small">
+    </lightning-button>
+    <template if:true={result}>
+        <p class="slds-text-body_regular">{result}</p>
+    </template>
+</template>

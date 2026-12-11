@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+	<isExposed>true</isExposed>
+	<apiVersion>66.0</apiVersion>
+	<masterLabel>Account Access</masterLabel>
+	<targets>
+		<target>lightning__FlowScreen</target>
+	</targets>
+	<targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <!-- Example property to capture user input in the builder UI -->
+            <property name="recordId" type="String" label="Record ID" description="ID of the record" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

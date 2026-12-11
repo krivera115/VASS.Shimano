@@ -1,0 +1,50 @@
+<template>
+    <!-- Header: name + account -->
+    <!--<lightning-layout>
+        <lightning-layout-item size="6">
+            <lightning-input
+                class="slds-p-around_small"
+                name="user-name"
+                type="text" 
+                disabled="true" 
+                value={name}
+            ></lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="6">
+            <lightning-input
+                class="slds-p-around_small"
+                name="account-name"
+                type="text" 
+                disabled="true" 
+                value={accountName}
+            ></lightning-input>
+        </lightning-layout-item>
+    </lightning-layout>-->
+
+    <!-- Search bar to filter accounts -->
+    <lightning-input 
+        name="account-search"
+        type="search"
+        onchange={handleSearch}
+    ></lightning-input>
+
+    <!--<lightning-layout>
+        <lightning-layout-item size="6">-->
+            <!-- Can View -->
+            <!--<div class="slds-text-heading_medium slds-p-around_medium">Can View Accounts</div>-->
+            <c-account-hierarchy 
+                record-id={accountId}
+                can-view="true"
+            ></c-account-hierarchy>
+        <!--</lightning-layout-item>
+
+        <lightning-layout-item size="6">
+            <div class="slds-text-heading_medium slds-p-around_medium">Cannot View Accounts</div>
+            <c-account-hierarchy 
+                record-id={accountId}
+                can-view="false"
+            ></c-account-hierarchy>
+        </lightning-layout-item>
+    </lightning-layout>-->
+
+</template>

@@ -1,0 +1,66 @@
+<template>
+  <ul class="tree-root scroll-y">
+    <template for:each={displayTree} for:item="node">
+      <li key={node.id} class="tree-node">
+        <div
+          class="row"
+          data-id={node.id}
+          onmouseenter={handleMouseEnter}
+          onmouseleave={handleMouseLeave}
+        >
+          <lightning-input
+            type="checkbox"
+            variant="label-hidden"
+            checked={node.checked}
+            disabled={node.disabled}
+            data-id={node.id}
+            onchange={handleToggleCheckbox}
+          ></lightning-input>
+
+          <span class="label" title={node.label}>
+            {node.label}
+          </span>
+
+          <!-- Gold star always visible if primary -->
+          <template if:true={node.isPrimary}>
+            <lightning-button-icon
+              icon-name="utility:favorite"
+              variant="bare"
+              alternative-text="Primary Account"
+              title="Primary Account"
+              data-id={node.id}
+              onclick={handleStarClick}
+              class="starPrimary"
+            ></lightning-button-icon>
+          </template>
+
+          <!-- Gray star only visible on hover if eligible -->
+          <template if:true={node.showHoverStar}>
+            <lightning-button-icon
+              icon-name="utility:favorite"
+              variant="bare"
+              alternative-text="Set as Primary"
+              title="Set as Primary"
+              data-id={node.id}
+              onclick={handleStarClick}
+              class="starHover"
+            ></lightning-button-icon>
+          </template>
+        </div>
+
+        <template if:true={node.children}>
+          <template if:true={node.children.length}>
+            <div class="children">
+              <c-access-tree
+                tree={node.children}
+                mode={mode}
+                oncheckchange={rebroadcast}
+                onprimarychange={rebroadcastPrimary}
+              ></c-access-tree>
+            </div>
+          </template>
+        </template>
+      </li>
+    </template>
+  </ul>
+</template>

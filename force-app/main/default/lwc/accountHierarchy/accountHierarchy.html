@@ -1,0 +1,30 @@
+<template>
+    <div class="spinnerContainer" if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+    <div if:false={isLoading}>
+        <lightning-layout>
+            <lightning-layout-item size="1">
+                <lightning-input 
+                    class="slds-m-around_medium"
+                    type="checkbox"
+                ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="11">
+                <template lwc:if={account.data}>
+                    <div class="slds-m-around_medium">
+                        <p><b>{name}</b></p>
+                    </div>
+                </template>
+            </lightning-layout-item>
+        </lightning-layout>
+
+        <template iterator:it={displayedAccounts}>
+            <div key={it.value.Id} class="slds-p-left_xx-large">
+                <c-account-hierarchy 
+                    record-id={it.value.Id}
+                ></c-account-hierarchy>
+            </div>
+        </template>
+    </div>
+</template>

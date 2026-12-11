@@ -1,0 +1,88 @@
+<template>
+    
+    <lightning-card icon-name="custom:custom19" title='{title}' >
+
+        <div style="margin-left: 3%">
+           <h2><b>Upload a CSV file with the following columns:</b></h2>
+           <h3 if:false={isSeed}>Item, Description, Quantity,Program Price, Exception Price</h3>
+           <h3 if:true={isSeed}>Item, Description, Quantity, MSRP, Dealer Price</br>
+            <!--a href='/lightning/r/069VA000002POZEYA4/view'>Template</a-->
+            <!--a href='/lightning/r/069Hq00000hMCYaIAO/view'>Template</a-->
+             <a href='https://shimano-snah.my.salesforce.com/sfc/p/1U000000Cxvw/a/Vr00000PYq0z/QaMaAKgu7M6HC4feUY3SgwSFICkJC9hy_ACpFRqogh4'>Template</a>
+            </h3>
+           <h2><b>Important: The column order must be followed.</b></h2>
+           <h2><b></b></h2>
+           <lightning-input 
+           type="checkbox" 
+           label="CSV file has a header row" 
+           name="hasHeaderRow"
+           onchange={checkboxChanged}>
+        </lightning-input>
+           <b>Note: </b><h3 if:false={isSeed}>Price Change and Total Impact values will be calculted based on the Prices and Quantity uploaded.</h3><h3 if:true={isSeed}>The Total MSRP and Total Dealer Cost fields will be calculated based on the Prices and Quantity uploaded.</h3>
+           Only the first 30 characters of the Item Description will be saved. This will not effect calculations or the approval process     
+            <!-- <h2><b>Record ID:</b> {recordId}</h2> -->
+            <!-- old label,( don't want, laout a bit busy) :Attach Case Item Exception data -->
+            <lightning-file-upload accept={acceptedCSVFormats} 
+                                   label="" 
+                                   multiple="multiple" 
+                                   onuploadfinished={uploadFileHandler} 
+                                   record-id={recordId}>
+            </lightning-file-upload>
+
+          
+                <h2><b>After the file is uploaded </b> review the data then click <lightning-button 
+                    disabled={disableButton}
+                    variant="brand"
+                    label="Create" 
+                    title="Create Cases" 
+                    onclick={btnClickCreateCaseItems} 
+                    class="slds-m-left_x-small">
+                </lightning-button> to create the Case Items</h2>
+            
+        </div>
+
+
+        <div if:true={errorMessage}>
+            <h2><b>Error in upload:</b></h2><br><h3> {errorMessage}</h3>
+        </div><br/>
+
+        <div if:true={data}>
+            <!-- <lightning-accordion > -->
+            <!-- <lightning-accordion-section  name="collapse" label="collapse Pricing Exception Data"> -->
+        <!-- </lightning-accordion-section> -->
+                <!-- <lightning-accordion-section title="Uploaded Data" name="UploadData" label="Pricing Exception Data" > -->
+                    <div class="slds-section slds-is-open" data-id={id}>
+                        <!--section header-->
+                     
+                        <h3 class="slds-section__title">
+                            <button type="button" aria-controls={id} class="slds-button slds-section__title-action" data-buttonid={id}
+                                onclick={toggleSection}>
+                                <lightning-icon icon-name="utility:switch" alternative-text="button icon" size="x-small"
+                                    class="slds-section__title-action-icon slds-button__icon_left"></lightning-icon>
+                                <span class="slds-truncate" title={label}>{label}</span>
+                            </button>
+                        </h3>
+                        <!--section body-->
+                        <div class="slds-section__content" if:false={isSeed}>
+                            <slot> <lightning-datatable columns={displayColumns} 
+                                data={data} 
+                                hide-checkbox-column="true" 
+                                key-field="id"></lightning-datatable></slot>
+                        </div>
+                        <div class="slds-section__content" if:true={isSeed}>
+                            <slot> <lightning-datatable columns={displayColumnsSeed} 
+                                data={data} 
+                                hide-checkbox-column="true" 
+                                key-field="id"></lightning-datatable></slot>
+                        </div>
+                    </div>
+
+                   
+                <!-- </lightning-accordion-section> -->
+                        
+                        
+            <!-- </lightning-accordion> -->
+        </div>
+
+    </lightning-card>
+</template>

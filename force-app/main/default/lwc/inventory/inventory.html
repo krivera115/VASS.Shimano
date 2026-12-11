@@ -1,0 +1,55 @@
+<template>
+    <header class="slds-text-heading_small">
+    </header>
+    <div  class="slds-m-around_medium">
+        <template if:true={queryingSF}>
+            <lightning-spinner 
+            class="slds-spinner_container" 
+            alternative-text="Loading" 
+            size="medium"
+            >
+            </lightning-spinner>
+        </template>
+        <template if:true={inventoryId}>
+            <!-- onchange={handleUpcChange} 
+            onkeyup={handleUpcKeyUp} -->
+            <lightning-input
+                name="upc"
+                label="UPC or SKU"
+                onkeydown={handleUpcKeyDown}
+                class="slds-m-bottom_x-small">
+            </lightning-input>
+          
+            <lightning-button
+                label="Lookup"
+                variant="brand"
+                onclick={handleLookupClicked}
+                class="slds-m-left_x-small">
+            </lightning-button>
+           
+            <lightning-button
+                label="Clear" 
+                variant="brand" 
+                onclick={handleClearClicked}
+                class="slds-m-left_x-small">
+            </lightning-button>
+            <template if:true={inventoryLineItems}>
+                <template for:each={inventoryLineItems} for:item="lineItem">
+                    <c-inventory-line-item
+                        key={lineItem.id}
+                        line-item={lineItem}
+                        class="slds-m-around_x-small"
+                        oninventoryitemchange={handleInventoryItemChange}
+                        oninventoryitemdelete={handleInventoryItemDelete}
+                        onupcfocus={handleFocusOnUPC}
+                    >
+                    </c-inventory-line-item>  
+                </template>
+            </template>
+            <template if:false={inventoryLineItems}>
+                <div>No inventoryLineItems</div>
+            </template>            
+        </template>
+        
+    </div>
+</template>
