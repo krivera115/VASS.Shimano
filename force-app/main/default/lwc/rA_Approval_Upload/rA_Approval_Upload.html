@@ -5,7 +5,7 @@
 
         <div style="margin-left: 3%">
            <h2><b>Upload a CSV file with the following columns:</b></h2>
-           <h3>Item, Description, Quantity,Program Price</h3>
+           <h3>Item, Description, Quantity, Program Price</h3>
            <h2><b>Important: The column order must be followed.</b></h2>
            <lightning-input 
            type="checkbox" 
@@ -13,7 +13,7 @@
            name="raHasHeaderRow"
            onchange={checkboxChanged}>
         </lightning-input>
-           <b>Note: </b>the Total Impact values will be calculted based on the Prices and Quantity uploaded.    
+           <b>Note: </b>The Total Impact values will be calculated based on the Prices and Quantity uploaded.
             <!-- <h2><b>Record ID:</b> {recordId}</h2> -->
             <!-- old label,( don't want, laout a bit busy) :Attach Case Item Exception data -->
             <lightning-file-upload accept={acceptedCSVFormats} 
@@ -25,20 +25,20 @@
             </lightning-file-upload>
 
           
-                <h2><b>After the file is uploaded </b> review the data then click <lightning-button 
+                <h2><b>After the file is uploaded, </b> review the data, then click <lightning-button
                     disabled={raDisableButton}
                     variant="brand"
                     label="Create" 
-                    title="Create Cases" 
+                    title="Create Case Items"
                     onclick={btnClickRADetailsCreateCaseItems} 
                     class="slds-m-left_x-small">
-                </lightning-button> to create the RA Return Details</h2>
+                </lightning-button> to create the RA return details</h2>
             
         </div>
 
 
         <div if:true={raErrorMessage}>
-            <h2><b>Error in upload:</b></h2><br><h3> {raErrorMessage}</h3>
+            <h2><b>Upload error:</b></h2><br><h3> {raErrorMessage}</h3>
         </div><br/>
 
         <div if:true={raData}>
@@ -71,15 +71,15 @@
 
         <div style="margin-left: 3%">
            <h2><b>Upload a CSV file with the following columns:</b></h2>
-           <h3>Item, Description, Quantity,Program Price</h3>
-           h2><b>Important: The column order must be followed.</b></h2>
+           <h3>Item, Description, Quantity, Program Price</h3>
+           <h2><b>Important: The column order must be followed.</b></h2>
            <lightning-input 
            type="checkbox" 
            label="CSV file has a header row" 
            name="poHasHeaderRow"
            onchange={checkboxChanged}>
         </lightning-input>
-           <b>Note: </b>the Total Impact values will be calculted based on the Prices and Quantity uploaded.    
+           <b>Note: </b>The Total Impact values will be calculated based on the Prices and Quantity uploaded.
             <!-- <h2><b>Record ID:</b> {recordId}</h2> -->
             <!-- old label,( don't want, laout a bit busy) :Attach Case Item Exception data -->
             <lightning-file-upload accept={acceptedCSVFormats} 
@@ -92,20 +92,20 @@
             </lightning-file-upload>
 
           
-                <h2><b>After the file is uploaded </b> review the data then click <lightning-button 
+                <h2><b>After the file is uploaded, </b> review the data, then click <lightning-button
                     disabled={poDisableButton}
                     variant="brand"
                     label="Create" 
-                    title="Create Cases" 
+                    title="Create Case Items"
                     onclick={btnClickPODetailsCreateCaseItems} 
                     class="slds-m-left_x-small">
-                </lightning-button> to create the Offsetting PO Details</h2>
+                </lightning-button> to create the offsetting PO details</h2>
             
         </div>
 
 
         <div if:true={poErrorMessage}>
-            <h2><b>Error in upload:</b></h2><br><h3> {poErrorMessage}</h3>
+            <h2><b>Upload error:</b></h2><br><h3> {poErrorMessage}</h3>
         </div><br/>
         <div if:true={poData}>
             <div class="slds-section slds-is-open" data-id={poId}>

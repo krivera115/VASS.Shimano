@@ -89,9 +89,9 @@ export default class RA_Approval_Upload extends LightningElement {
              
                 this.dispatchEvent(
                     new ShowToastEvent({
-                        title: 'Success!!',
-                        message: 'Case Items are created according to the CSV file upload!!!',
-                        variant: 'Success',
+                        title: 'Success',
+                        message: 'Case items were created from the uploaded CSV file.',
+                        variant: 'success',
                     }),
                 );
             })
@@ -101,7 +101,7 @@ export default class RA_Approval_Upload extends LightningElement {
                 console.log(this.errorMessage);
                 this.dispatchEvent(
                     new ShowToastEvent({
-                        title: 'Error!!',
+                        title: 'Error',
                         message: JSON.stringify(error),
                         variant: 'error',
                     }),
@@ -170,15 +170,15 @@ export default class RA_Approval_Upload extends LightningElement {
            
             this.dispatchEvent(
                 new ShowToastEvent({
-                    title: 'Success!!',
-                    message: 'File uploaded. Review data before clicking "create" to create the case items.',
-                    variant: 'Success',
+                    title: 'Success',
+                    message: 'File uploaded. Review the data before clicking "Create" to create the case items.',
+                    variant: 'success',
                 }),
             );
         })
         .catch(error => {
             this.error = error;
-            let errormessage = 'error';
+            let errormessage = 'Error';
            
             if ( error.body.message) {
                 errormessage =error.body.message;
@@ -190,7 +190,7 @@ export default class RA_Approval_Upload extends LightningElement {
             }
             this.dispatchEvent(
                 new ShowToastEvent({
-                    title: 'Error!!',
+                    title: 'Error',
                     message: errormessage,
                     variant: 'error',
                 }),
