@@ -1,0 +1,140 @@
+<!-- sldsValidatorIgnore -->
+<!-- sldsValidatorIgnore -->
+<template>
+    <lightning-card icon-name="custom:custom19" title='Upload Return to Stock Details' >
+
+        <div style="margin-left: 3%">
+           <h2><b>Upload a CSV file with the following columns:</b></h2>
+           <h3>Item, Description, Quantity, Program Price</h3>
+           <h2><b>Important: The column order must be followed.</b></h2>
+           <lightning-input 
+           type="checkbox" 
+           label="CSV file has a header row" 
+           name="rtsHasHeaderRow"
+           onchange={checkboxChanged}>
+        </lightning-input>
+           <b>Note: </b>The Total Impact values will be calculated based on the Prices and Quantity uploaded.
+            <!-- <h2><b>Record ID:</b> {recordId}</h2> -->
+            <!-- old label,( don't want, laout a bit busy) :Attach Case Item Exception data -->
+            <lightning-file-upload accept={acceptedCSVFormats} 
+                                name="rtsFileUpload"
+                                   label="" 
+                                   multiple="multiple" 
+                                   onuploadfinished={rtsUploadFileHandler} 
+                                   record-id={recordId}>
+            </lightning-file-upload>
+
+          
+                <h2><b>After the file is uploaded, </b> review the data, then click <lightning-button
+                    disabled={rtsDisableButton}
+                    variant="brand"
+                    label="Create" 
+                    title="Create Case Items"
+                    onclick={btnClickRTSDetailsCreateCaseItems} 
+                    class="slds-m-left_x-small">
+                </lightning-button> to create the Return to Stock details</h2>
+            
+        </div>
+
+
+        <div if:true={rtsErrorMessage}>
+            <h2><b>Upload error:</b></h2><br><h3> {rtsErrorMessage}</h3>
+        </div><br/>
+
+        <div if:true={rtsData}>
+
+            <div class="slds-section slds-is-open" data-id={rtsId}>
+                <!--section header-->
+             
+                <h3 class="slds-section__title">
+                    <button type="button" aria-controls={rtsId} class="slds-button slds-section__title-action" data-buttonid={rtsId}
+                        onclick={toggleSection}>
+                        <lightning-icon icon-name="utility:switch" alternative-text="button icon" size="x-small"
+                            class="slds-section__title-action-icon slds-button__icon_left"></lightning-icon>
+                        <span class="slds-truncate" title={rtsLabel}>{rtsLabel}</span>
+                    </button>
+                </h3>
+                <!--section body-->
+                <div class="slds-section__content">
+                    <slot> <lightning-datatable columns={rtsDisplayColumns} 
+                        data={rtsData} 
+                        hide-checkbox-column="true" 
+                        key-field="id"></lightning-datatable></slot>
+                </div>
+            </div>
+
+        </div>
+
+    </lightning-card>
+
+    <lightning-card icon-name="custom:custom19" title='Upload Offsetting PO Details' >
+
+        <div style="margin-left: 3%">
+           <h2><b>Upload a CSV file with the following columns:</b></h2>
+           <h3>Item, Description, Quantity, Program Price</h3>
+           <h2><b>Important: The column order must be followed.</b></h2>
+           <lightning-input 
+           type="checkbox" 
+           label="CSV file has a header row" 
+           name="poHasHeaderRow"
+           onchange={checkboxChanged}>
+        </lightning-input>
+           <b>Note: </b>The Total Impact values will be calculated based on the Prices and Quantity uploaded.
+            <!-- <h2><b>Record ID:</b> {recordId}</h2> -->
+            <!-- old label,( don't want, laout a bit busy) :Attach Case Item Exception data -->
+            <lightning-file-upload accept={acceptedCSVFormats} 
+                                   label="" 
+                                   name="poFileUpload"
+                                   multiple="multiple" 
+                                   onuploadfinished={poUploadFileHandler} 
+                                   record-id={recordId}>
+                                   
+            </lightning-file-upload>
+
+          
+                <h2><b>After the file is uploaded, </b> review the data, then click <lightning-button
+                    disabled={poDisableButton}
+                    variant="brand"
+                    label="Create" 
+                    title="Create Case Items"
+                    onclick={btnClickPODetailsCreateCaseItems} 
+                    class="slds-m-left_x-small">
+                </lightning-button> to create the offsetting PO details</h2>
+            
+        </div>
+
+
+        <div if:true={poErrorMessage}>
+            <h2><b>Upload error:</b></h2><br><h3> {poErrorMessage}</h3>
+        </div><br/>
+        <div if:true={poData}>
+            <div class="slds-section slds-is-open" data-id={poId}>
+                <!--section header-->
+            
+                <h3 class="slds-section__title">
+                    <button type="button" aria-controls={poId} class="slds-button slds-section__title-action" data-buttonid={poId}
+                        onclick={toggleSection}>
+                        <lightning-icon icon-name="utility:switch" alternative-text="button icon" size="x-small"
+                            class="slds-section__title-action-icon slds-button__icon_left"></lightning-icon>
+                        <span class="slds-truncate" title={poLabel}>{poLabel}</span>
+                    </button>
+                </h3>
+                <!--section body-->
+                <div class="slds-section__content">
+                    <slot> <lightning-datatable columns={poDisplayColumns} 
+                        data={poData} 
+                        hide-checkbox-column="true" 
+                        key-field="id"></lightning-datatable></slot>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div if:true={poData}>
+            <lightning-datatable columns={poDisplayColumns} 
+                                 data={poData} 
+                                 hide-checkbox-column="true" 
+                                 key-field="id"></lightning-datatable>
+        </div> -->
+
+    </lightning-card>
+</template>
