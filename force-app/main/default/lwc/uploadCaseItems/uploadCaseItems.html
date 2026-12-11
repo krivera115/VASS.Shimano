@@ -4,7 +4,7 @@
 
         <div style="margin-left: 3%">
            <h2><b>Upload a CSV file with the following columns:</b></h2>
-           <h3 if:false={isSeed}>Item, Description, Quantity,Program Price, Exception Price</h3>
+           <h3 if:false={isSeed}>Item, Description, Quantity, Program Price, Exception Price</h3>
            <h3 if:true={isSeed}>Item, Description, Quantity, MSRP, Dealer Price</br>
             <!--a href='/lightning/r/069VA000002POZEYA4/view'>Template</a-->
             <!--a href='/lightning/r/069Hq00000hMCYaIAO/view'>Template</a-->
@@ -18,8 +18,8 @@
            name="hasHeaderRow"
            onchange={checkboxChanged}>
         </lightning-input>
-           <b>Note: </b><h3 if:false={isSeed}>Price Change and Total Impact values will be calculted based on the Prices and Quantity uploaded.</h3><h3 if:true={isSeed}>The Total MSRP and Total Dealer Cost fields will be calculated based on the Prices and Quantity uploaded.</h3>
-           Only the first 30 characters of the Item Description will be saved. This will not effect calculations or the approval process     
+           <b>Note: </b><h3 if:false={isSeed}>Price Change and Total Impact values will be calculated based on the Prices and Quantity uploaded.</h3><h3 if:true={isSeed}>The Total MSRP and Total Dealer Cost fields will be calculated based on the Prices and Quantity uploaded.</h3>
+           Only the first 30 characters of the Item Description will be saved. This will not affect calculations or the approval process.
             <!-- <h2><b>Record ID:</b> {recordId}</h2> -->
             <!-- old label,( don't want, laout a bit busy) :Attach Case Item Exception data -->
             <lightning-file-upload accept={acceptedCSVFormats} 
@@ -34,16 +34,16 @@
                     disabled={disableButton}
                     variant="brand"
                     label="Create" 
-                    title="Create Cases" 
+                    title="Create Case Items"
                     onclick={btnClickCreateCaseItems} 
                     class="slds-m-left_x-small">
-                </lightning-button> to create the Case Items</h2>
+                </lightning-button> to create the case items</h2>
             
         </div>
 
 
         <div if:true={errorMessage}>
-            <h2><b>Error in upload:</b></h2><br><h3> {errorMessage}</h3>
+            <h2><b>Upload error:</b></h2><br><h3> {errorMessage}</h3>
         </div><br/>
 
         <div if:true={data}>

@@ -100,9 +100,9 @@ export default class UploadCaseItems extends LightningElement {
                 window.console.log('result ===> ' + JSON.stringify(result));
                 this.dispatchEvent(
                     new ShowToastEvent({
-                        title: 'Success!!',
-                        message: 'Case Items are created according to the CSV file upload!!!',
-                        variant: 'Success',
+                        title: 'Success',
+                        message: 'Case items were created from the uploaded CSV file.',
+                        variant: 'success',
                     }),
                 );
             })
@@ -110,7 +110,7 @@ export default class UploadCaseItems extends LightningElement {
                 this.error = error;
                 this.dispatchEvent(
                     new ShowToastEvent({
-                        title: 'Error!!',
+                        title: 'Error',
                         message: JSON.stringify(error),
                         variant: 'error',
                     }),
@@ -123,9 +123,9 @@ export default class UploadCaseItems extends LightningElement {
                 window.console.log('result ===> ' + JSON.stringify(result));
                 this.dispatchEvent(
                     new ShowToastEvent({
-                        title: 'Success!!',
-                        message: 'Case Items are created according to the CSV file upload!!!',
-                        variant: 'Success',
+                        title: 'Success',
+                        message: 'Case items were created from the uploaded CSV file.',
+                        variant: 'success',
                     }),
                 );
             })
@@ -133,7 +133,7 @@ export default class UploadCaseItems extends LightningElement {
                 this.error = error;
                 this.dispatchEvent(
                     new ShowToastEvent({
-                        title: 'Error!!',
+                        title: 'Error',
                         message: JSON.stringify(error),
                         variant: 'error',
                     }),
@@ -179,9 +179,9 @@ export default class UploadCaseItems extends LightningElement {
             this.disableButton = false;
             this.dispatchEvent(
                 new ShowToastEvent({
-                    title: 'Success!!',
-                    message: 'File uploaded. Review data before clicking "create" to create the case items.',
-                    variant: 'Success',
+                    title: 'Success',
+                    message: 'File uploaded. Review the data before clicking "Create" to create the case items.',
+                    variant: 'success',
                 }),
             );
         })
@@ -194,7 +194,7 @@ export default class UploadCaseItems extends LightningElement {
             }
             this.dispatchEvent(
                 new ShowToastEvent({
-                    title: 'Error!!',
+                    title: 'Error',
                     message: errormessage,
                     variant: 'error',
                 }),
